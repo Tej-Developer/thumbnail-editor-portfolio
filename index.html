@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --black: #080808;
+      --white: #f0ede8;
+      --cream: #e8e2d9;
+      --accent: #ff3c1f;
+      --accent2: #ffd600;
+      --mid: #1a1a1a;
+      --muted: #555;
+      --border: rgba(240, 237, 232, 0.1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--white);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition:
+        transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        width 0.3s,
+        height 0.3s;
+      mix-blend-mode: difference;
+    }
+
+    body:has(a:hover) .cursor-ring,
+    body:has(button:hover) .cursor-ring {
+      width: 60px;
+      height: 60px;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9997;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+      background: linear-gradient(to bottom, rgba(8, 8, 8, 0.9), transparent);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-logo {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 32px;
+      letter-spacing: 6px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+    }
+
+    nav ul a {
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover {
+      color: var(--white);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 40%,
+          rgba(255, 60, 31, 0.12) 0%,
+          transparent 60%),
+        radial-gradient(ellipse 40% 50% at 20% 70%,
+          rgba(255, 214, 0, 0.06) 0%,
+          transparent 60%),
+        var(--black);
+    }
+
+    .hero-ticker {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+      overflow: hidden;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .ticker-inner {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 20s linear infinite;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 200px;
+      letter-spacing: 20px;
+      color: var(--white);
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-tag::before {
+      content: "";
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(80px, 12vw, 160px);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(240, 237, 232, 0.3);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 16px 36px;
+      font-family: "Space Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      clip-path: polygon(0 0,
+          calc(100% - 12px) 0,
+          100% 12px,
+          100% 100%,
+          12px 100%,
+          0 calc(100% - 12px));
+    }
+
+    .btn-primary:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .btn-ghost {
+      color: var(--muted);
+      font-family: "Space Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--white);
+    }
+
+    .btn-ghost::after {
+      content: "↓";
+      display: inline-block;
+      animation: bounce 2s ease infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: flex;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 32px 0;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 40px;
+    }
+
+    .stat:first-child {
+      padding-left: 0;
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 48px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-num span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 80px 48px 48px;
+    }
+
+    .section-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(48px, 6vw, 80px);
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+
+    .section-count {
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    /* WORK GRID */
+    .works-section {
+      padding-bottom: 80px;
+    }
+    
+    .works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  padding: 0 48px;
+}
+
+.work-item {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.work-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.work-item.portrait {
+    grid-row: span 2;
+}
+
+   /* .works-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      padding: 0 48px;
+    }
+
+    .work-item {
+      position: relative;
+       aspect-ratio: 9/16; 
+      overflow: hidden;
+      background: var(--mid);
+      cursor: pointer;
+    }
+
+    .work-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .work-item:nth-child(4) {
+      grid-column: span 2;
+    }
+
+    .work-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+*/
+    .work-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .work-item:hover iframe {
+      transform: scale(1.04);
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top,
+          rgba(8, 8, 8, 0.9) 0%,
+          rgba(8, 8, 8, 0.2) 40%,
+          transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .work-item:hover .work-overlay {
+      opacity: 1;
+    }
+
+    .work-num {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .work-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .work-meta {
+      font-size: 12px;
+      color: rgba(240, 237, 232, 0.5);
+    }
+
+    .work-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 56px;
+      height: 56px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.3s;
+      clip-path: none;
+    }
+
+    .work-item:hover .work-play {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .work-play svg {
+      width: 18px;
+      height: 18px;
+      fill: white;
+      margin-left: 3px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 8, 0.95);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-inner {
+      position: relative;
+      width: 400px;
+      max-width: 90vw;
+    }
+
+    .modal-inner iframe {
+      width: 100%;
+      aspect-ratio: 9/16;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -48px;
+      right: 0;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ABOUT */
+    .about-section {
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      border-top: 1px solid var(--border);
+    }
+
+    .about-left {}
+
+    .about-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .about-heading {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1;
+      letter-spacing: 2px;
+      margin-bottom: 32px;
+    }
+
+    .about-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-name {
+      font-family: "Space Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .skill-bar-wrap {
+      width: 160px;
+      height: 2px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      animation: fillBar 1.5s ease forwards;
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    @keyframes fillBar {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* CONTACT */
+    .contact-section {
+      padding: 100px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 50% 80% at 50% 100%,
+          rgba(255, 60, 31, 0.1),
+          transparent);
+      pointer-events: none;
+    }
+
+    .contact-label {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .contact-heading {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(60px, 10vw, 120px);
+      letter-spacing: 4px;
+      line-height: 0.95;
+      margin-bottom: 40px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-link {
+      font-family: "Space Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-link:hover {
+      color: var(--accent);
+    }
+
+    .contact-link::before {
+      content: "↗";
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 24px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .footer-mark {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 18px;
+      letter-spacing: 4px;
+      color: var(--white);
+    }
+
+    .footer-mark span {
+      color: var(--accent);
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        padding: 0 24px 60px;
+      }
+
+      .stats-bar {
+        padding: 0 24px;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        min-width: 50%;
+      }
+
+      .section-header {
+        padding: 60px 24px 32px;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .about-section {
+        grid-template-columns: 1fr;
+        padding: 60px 24px;
+        gap: 40px;
+      }
+
+      .contact-section {
+        padding: 60px 24px;
+      }
+
+      .footer {
+        padding: 20px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">H<span>E</span>T</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ticker">
+      <div class="ticker-inner">
+        FRAME&nbsp;&nbsp;·&nbsp;&nbsp;EDIT&nbsp;&nbsp;·&nbsp;&nbsp;CUT&nbsp;&nbsp;·&nbsp;&nbsp;MOTION&nbsp;&nbsp;·&nbsp;&nbsp;STORY&nbsp;&nbsp;·&nbsp;&nbsp;FRAME&nbsp;&nbsp;·&nbsp;&nbsp;EDIT&nbsp;&nbsp;·&nbsp;&nbsp;CUT&nbsp;&nbsp;·&nbsp;&nbsp;MOTION&nbsp;&nbsp;·&nbsp;&nbsp;STORY&nbsp;&nbsp;·&nbsp;&nbsp;
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">Available for projects</div>
+      <h1>VISUAL<br /><em>STORY</em><br />TELLER</h1>
+      <p class="hero-sub">
+        Crafting cinematic narratives through precise cuts, motion, and
+        emotion. Every frame has a purpose — every edit tells a story.
+      </p>
+      <div class="hero-cta">
+        <a href="#work" class="btn-primary">View Work</a>
+        <a href="#contact" class="btn-ghost">Let's collaborate</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-num">8<span>+</span></span>
+      <span class="stat-label">Projects Showcased</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2<span>+</span></span>
+      <span class="stat-label">Years of Experience</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100<span>%</span></span>
+      <span class="stat-label">Client Satisfaction</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Creative Ideas</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work" class="works-section">
+    <div class="section-header fade-up">
+      <h2 class="section-title">SELECTED<br />WORK</h2>
+      <span class="section-count">// 08 PROJECTS</span>
+    </div>
+
+    <div class="works-grid">
+
+      <div class="work-item portrait fade-up">
+        <img src="./images/5.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Music Video Edit</span>
+        </div>
+
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/6.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Instagram Reel · 2025</span>
+        </div>
+      </div>
+
+      <div class="work-item portrait fade-up">
+        <img src="./images/8.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Music Video Edit</span>
+        </div>
+
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/9.webp" alt="Cinematic Cut" loading="lazy" />
+        
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Instagram Reel · 2025</span>
+        </div>
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/14.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Music Video Edit</span>
+        </div>
+
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/16.webp" alt="Cinematic Cut" loading="lazy" />
+        
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Instagram Reel · 2025</span>
+        </div>
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/21.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Music Video Edit</span>
+        </div>
+
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/24.webp" alt="Cinematic Cut" loading="lazy" />
+        
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Instagram Reel · 2025</span>
+        </div>
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/25.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Music Video Edit</span>
+        </div>
+
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/26.webp" alt="Cinematic Cut" loading="lazy" />
+        
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Instagram Reel · 2025</span>
+        </div>
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/27.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Music Video Edit</span>
+        </div>
+
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/28.webp" alt="Cinematic Cut" loading="lazy" />
+        
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Instagram Reel · 2025</span>
+        </div>
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/29.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Music Video Edit</span>
+        </div>
+
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/30.webp" alt="Cinematic Cut" loading="lazy" />
+        
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Instagram Reel · 2025</span>
+        </div>
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/31.webp" alt="Cinematic Cut" loading="lazy" />
+
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Music Video Edit</span>
+        </div>
+
+      </div>
+
+      <div class="work-item fade-up">
+        <img src="./images/32.webp" alt="Cinematic Cut" loading="lazy" />
+        
+        <div class="work-overlay">
+          <span class="work-num">// 01</span>
+          <span class="work-title">CINEMATIC CUT</span>
+          <span class="work-meta">Instagram Reel · 2025</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closeModalBtn()">✕ Close</button>
+      <iframe id="modalIframe" src="" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-section">
+    <div class="about-left fade-up">
+      <div class="about-tag">// About</div>
+      <h2 class="about-heading">THE ART OF<br />THE EDIT</h2>
+      <p class="about-text">
+        I'm a video editor obsessed with the power of the cut. Every project
+        is an opportunity to shape emotion, pace, and narrative into something
+        that moves people — literally and figuratively.<br /><br />
+        From Reels to cinematic brand films, I bring technical precision and
+        creative instinct to every timeline. Let's build something that gets
+        watched, shared, and remembered.
+      </p>
+    </div>
+    <div class="about-right fade-up">
+      <div class="skill-row">
+        <span class="skill-name">CapCut</span>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-fill" style="animation-delay: 0.1s; --w: 0.95; transform: scaleX(0.95)"></div>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">VL - Video Editor</span>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-fill" style="animation-delay: 0.2s; transform: scaleX(0.88)"></div>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Tracket Motion</span>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-fill" style="animation-delay: 0.3s; transform: scaleX(0.82)"></div>
+        </div>
+      </div>
+      <!-- <div class="skill-row">
+      <span class="skill-name">Color Grading</span>
+      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="animation-delay: 0.4s; transform: scaleX(0.9)"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Motion Graphics</span>
+      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="animation-delay: 0.5s; transform: scaleX(0.78)"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Sound Design</span>
+      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="animation-delay: 0.6s; transform: scaleX(0.72)"></div></div>
+    </div> -->
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="contact-bg"></div>
+    <div class="contact-label fade-up">// Let's Work Together</div>
+    <h2 class="contact-heading fade-up">READY TO<br />CREATE?</h2>
+    <div class="contact-links fade-up">
+      <a href="https://www.instagram.com/j_het_777" class="contact-link" target="_blank">Instagram</a>
+      <a href="jethvahet237@gmail.com" class="contact-link">Email Me</a>
+      <a href="https://wa.me/+919664819422/" class="contact-link" target="_blank">WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">© 2025 HET Edits. All rights reserved.</span>
+    <span class="footer-mark">H<span>E</span>T</span>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById("cursor");
+    const ring = document.getElementById("cursorRing");
+    let mouseX = 0,
+      mouseY = 0,
+      ringX = 0,
+      ringY = 0;
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.transform = `translate(${mouseX - 6}px, ${mouseY - 6}px)`;
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX - 18) * 0.12;
+      ringY += (mouseY - ringY - 18) * 0.12;
+      ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Modal
+    function openModal(src) {
+      document.getElementById("modalIframe").src = src;
+      document.getElementById("modalOverlay").classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal(e) {
+      if (e.target === document.getElementById("modalOverlay"))
+        closeModalBtn();
+    }
+    function closeModalBtn() {
+      document.getElementById("modalOverlay").classList.remove("active");
+      document.getElementById("modalIframe").src = "";
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModalBtn();
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("visible"), i * 80);
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
+
+    document
+      .querySelectorAll(".fade-up")
+      .forEach((el) => observer.observe(el));
+  </script>
+</body>
+
+</html>
